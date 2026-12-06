@@ -38,7 +38,12 @@ export default function InvoicesPage() {
 
   return (
     <section>
-      <h1 className="mb-6 text-2xl font-bold">Invoices</h1>
+      <div className="mb-6 flex items-center justify-between">
+        <h1 className="text-2xl font-bold">Invoices</h1>
+        <Link to="/invoices/new" className="rounded bg-blue-700 px-4 py-2 text-sm text-white">
+          New invoice
+        </Link>
+      </div>
 
       {data.length === 0 ? (
         <p className="text-gray-600">No invoices yet.</p>

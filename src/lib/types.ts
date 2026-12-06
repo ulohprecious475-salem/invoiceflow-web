@@ -69,3 +69,9 @@ export type Account = {
   currency: string;
   balance: string;
 };
+
+export type Business = {
+  id: string;
+  name: string;
+  defaultCurrency: string;
+};
