@@ -1,30 +1,17 @@
-import { useEffect, useState } from 'react';
-import { api } from './lib/api';
-
-type Business = { id: string; name: string };
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout';
+import InvoicesPage from './pages/InvoicesPage';
 
 export default function App() {
-  const [businesses, setBusinesses] = useState<Business[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    api<Business[]>('/businesses')
-      .then(setBusinesses)
-      .catch((e: Error) => setError(e.message));
-  }, []);
-
   return (
-    <main className="mx-auto max-w-2xl p-8">
-      <h1 className="text-2xl font-bold">InvoiceFlow</h1>
-      {error && <p className="mt-4 text-red-600">Error: {error}</p>}
-      {!error && !businesses && <p className="mt-4">Loading…</p>}
-      {businesses && (
-        <ul className="mt-4 list-disc pl-5">
-          {businesses.map((b) => (
-            <li key={b.id}>{b.name}</li>
-          ))}
-        </ul>
-      )}
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Navigate to="/invoices" replace />} />
+          <Route path="/invoices" element={<InvoicesPage />} />
+          <Route path="*" element={<p>Page not found.</p>} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
