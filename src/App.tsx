@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import InvoicesPage from './pages/InvoicesPage';
 import InvoiceDetailPage from './pages/InvoiceDetailPage';
 import NewInvoicePage from './pages/NewInvoicePage';
+import WalletsPage from './pages/WalletsPage';
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
           <Route path="*" element={<p>Page not found.</p>} />
           <Route path="/invoices/new" element={<NewInvoicePage />} />
           <Route path="/invoices/:id" element={<InvoiceDetailPage />} />
+          <Route path="/wallets" element={<WalletsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

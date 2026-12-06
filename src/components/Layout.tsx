@@ -7,14 +7,20 @@ export default function Layout() {
         <div className="mx-auto flex max-w-5xl items-center gap-8 px-6 py-4">
           <span className="text-lg font-bold">InvoiceFlow</span>
           <nav className="flex gap-4 text-sm">
-            <NavLink
-              to="/invoices"
-              className={({ isActive }) =>
-                isActive ? 'font-semibold text-blue-700' : 'text-gray-600 hover:text-gray-900'
-              }
-            >
-              Invoices
-            </NavLink>
+            {[
+              { to: '/invoices', label: 'Invoices' },
+              { to: '/wallets', label: 'Wallets' },
+            ].map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={({ isActive }) =>
+                  isActive ? 'font-semibold text-blue-700' : 'text-gray-600 hover:text-gray-900'
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
           </nav>
         </div>
       </header>
