@@ -27,3 +27,36 @@ export type Paginated<T> = {
   data: T[];
   pagination: Pagination;
 };
+
+export type LineItem = {
+  id: string;
+  description: string;
+  quantity: number;
+  unitPrice: string;
+  taxRate: string;
+  lineTotal: string;
+};
+
+export type StatusHistoryEntry = {
+  id: string;
+  fromStatus: string | null;
+  toStatus: string;
+  reason: string | null;
+  changedBy: string | null;
+  createdAt: string;
+};
+
+export type Payment = {
+  id: string;
+  amount: string;
+  currency: string;
+  status: string;
+  providerReference: string | null;
+  createdAt: string;
+};
+
+export type InvoiceDetail = Invoice & {
+  lineItems: LineItem[];
+  payments: Payment[];
+  statusHistory: StatusHistoryEntry[];
+};

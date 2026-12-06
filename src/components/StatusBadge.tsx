@@ -4,6 +4,10 @@ const styles: Record<string, string> = {
   PARTIALLY_PAID: 'bg-amber-100 text-amber-800',
   PAID: 'bg-green-100 text-green-800',
   CANCELLED: 'bg-red-100 text-red-800',
+  INITIATED: 'bg-gray-100 text-gray-700',
+  PROCESSING: 'bg-amber-100 text-amber-800',
+  COMPLETED: 'bg-green-100 text-green-800',
+  FAILED: 'bg-red-100 text-red-800',
 };
 
 export default function StatusBadge({ status }: { status: string }) {

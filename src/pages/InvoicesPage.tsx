@@ -3,6 +3,7 @@ import { api } from '../lib/api';
 import { formatNaira } from '../lib/money';
 import type { Invoice, Paginated } from '../lib/types';
 import StatusBadge from '../components/StatusBadge';
+import { Link } from 'react-router-dom';
 
 const PAGE_SIZE = 10;
 
@@ -56,7 +57,11 @@ export default function InvoicesPage() {
             <tbody>
               {data.map((invoice) => (
                 <tr key={invoice.id} className="border-b last:border-0">
-                  <td className="px-4 py-3 font-medium">{invoice.invoiceNumber}</td>
+                  <td className="px-4 py-3 font-medium">
+                    <Link to={`/invoices/${invoice.id}`} className="text-blue-700 hover:underline">
+                      {invoice.invoiceNumber}
+                    </Link>
+                  </td>
                   <td className="px-4 py-3">{invoice.business?.name ?? '—'}</td>
                   <td className="px-4 py-3">
                     <StatusBadge status={invoice.status} />
