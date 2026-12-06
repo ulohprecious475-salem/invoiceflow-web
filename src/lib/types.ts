@@ -60,3 +60,12 @@ export type InvoiceDetail = Invoice & {
   payments: Payment[];
   statusHistory: StatusHistoryEntry[];
 };
+
+export type Account = {
+  id: string;
+  businessId: string | null;
+  name: string;
+  type: string;
+  currency: string;
+  balance: string;
+};

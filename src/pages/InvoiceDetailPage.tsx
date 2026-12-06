@@ -4,6 +4,7 @@ import { api } from '../lib/api';
 import { formatNaira } from '../lib/money';
 import type { InvoiceDetail } from '../lib/types';
 import StatusBadge from '../components/StatusBadge';
+import PayInvoiceForm from '../components/PayInvoiceForm';
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -113,6 +114,13 @@ export default function InvoiceDetailPage() {
       <div>
         <h2 className="mb-3 text-lg font-semibold">Payments</h2>
         {actionError && <p className="mb-3 text-sm text-red-600">Error: {actionError}</p>}
+                {(invoice.status === 'ISSUED' || invoice.status === 'PARTIALLY_PAID') && (
+          <PayInvoiceForm
+            key={`${invoice.payments.length}-${invoice.status}`}
+            invoice={invoice}
+            onPaid={load}
+          />
+        )}
         {invoice.payments.length === 0 ? (
           <p className="text-sm text-gray-600">No payments yet.</p>
         ) : (
