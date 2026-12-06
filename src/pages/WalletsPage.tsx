@@ -12,6 +12,48 @@ const TYPES = [
 
 const inputClass = 'w-full rounded border bg-white px-2 py-1.5 text-sm';
 
+function AccountRow({
+  account,
+  amount,
+  onAmountChange,
+  onFund,
+}: {
+  account: Account;
+  amount: string;
+  onAmountChange: (value: string) => void;
+  onFund: () => void;
+}) {
+  return (
+    <li className="flex flex-wrap items-center justify-between gap-3 py-3">
+      <div>
+        <p className="text-sm font-medium">{account.name}</p>
+        <p className="text-xs text-gray-500">{account.type.replace('_', ' ')}</p>
+      </div>
+      <div className="flex items-center gap-3">
+        <span className="text-sm">{formatNaira(account.balance)}</span>
+        {account.type === 'CUSTOMER_WALLET' && (
+          <div className="flex gap-2">
+            <input
+              className="w-28 rounded border bg-white px-2 py-1 text-sm"
+              placeholder="Fund (₦)"
+              inputMode="decimal"
+              value={amount}
+              onChange={(e) => onAmountChange(e.target.value)}
+            />
+            <button
+              type="button"
+              className="rounded bg-green-600 px-3 py-1 text-sm text-white"
+              onClick={onFund}
+            >
+              Fund
+            </button>
+          </div>
+        )}
+      </div>
+    </li>
+  );
+}
+
 export default function WalletsPage() {
   const [businesses, setBusinesses] = useState<Business[]>([]);
   const [accounts, setAccounts] = useState<Account[]>([]);
@@ -104,39 +146,6 @@ export default function WalletsPage() {
   }
 
   const hasClearing = accounts.some((a) => a.type === 'SYSTEM_CLEARING');
-
-  function AccountRow({ account }: { account: Account }) {
-    return (
-      <li className="flex flex-wrap items-center justify-between gap-3 py-3">
-        <div>
-          <p className="text-sm font-medium">{account.name}</p>
-          <p className="text-xs text-gray-500">{account.type.replace('_', ' ')}</p>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="text-sm">{formatNaira(account.balance)}</span>
-          {account.type === 'CUSTOMER_WALLET' && (
-            <div className="flex gap-2">
-              <input
-                className="w-28 rounded border bg-white px-2 py-1 text-sm"
-                placeholder="Fund (₦)"
-                inputMode="decimal"
-                value={fundAmounts[account.id] ?? ''}
-                onChange={(e) => setFundAmounts((c) => ({ ...c, [account.id]: e.target.value }))}
-              />
-              <button
-                type="button"
-                className="rounded bg-green-600 px-3 py-1 text-sm text-white"
-                onClick={() => fund(account.id)}
-              >
-                Fund
-              </button>
-            </div>
-          )}
-        </div>
-      </li>
-    );
-  }
-
   const systemAccounts = accounts.filter((a) => !a.businessId);
 
   return (
@@ -198,7 +207,13 @@ export default function WalletsPage() {
             {accounts
               .filter((a) => a.businessId === b.id)
               .map((a) => (
-                <AccountRow key={a.id} account={a} />
+                <AccountRow
+                  key={a.id}
+                  account={a}
+                  amount={fundAmounts[a.id] ?? ''}
+                  onAmountChange={(value) => setFundAmounts((c) => ({ ...c, [a.id]: value }))}
+                  onFund={() => fund(a.id)}
+                />
               ))}
           </ul>
         </div>
@@ -209,7 +224,13 @@ export default function WalletsPage() {
           <h2 className="mb-2 text-lg font-semibold">System accounts</h2>
           <ul className="divide-y rounded-lg border bg-white px-4">
             {systemAccounts.map((a) => (
-              <AccountRow key={a.id} account={a} />
+              <AccountRow
+                key={a.id}
+                account={a}
+                amount={fundAmounts[a.id] ?? ''}
+                onAmountChange={(value) => setFundAmounts((c) => ({ ...c, [a.id]: value }))}
+                onFund={() => fund(a.id)}
+              />
             ))}
           </ul>
         </div>
