@@ -1,6 +1,14 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { clearToken } from '../lib/api';
 
 export default function Layout() {
+  const navigate = useNavigate();
+
+  const logout = () => {
+    clearToken();
+    navigate('/login', { replace: true });
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900">
       <header className="border-b bg-white">
@@ -22,6 +30,12 @@ export default function Layout() {
               </NavLink>
             ))}
           </nav>
+          <button
+            onClick={logout}
+            className="ml-auto text-sm text-gray-600 hover:text-gray-900"
+          >
+            Logout
+          </button>
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-6 py-8">
